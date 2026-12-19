@@ -1,37 +1,41 @@
-# 🌐 My Portfolio Website
+# Sandeep Kaur: portfolio
 
-This is my personal portfolio website built with **React.js**.  
-It showcases my projects, skills, and contact information.
+My personal portfolio, built with React and Vite around my pixel-art character. Click her, she talks.
 
-## 🚀 Features
-- Modern and responsive design
-- About Me section
-- Projects showcase
-- Contact form with EmailJS integration
-- Smooth navigation and animations
+**Live:** https://sandeep-kaur-portfolio.onrender.com/
 
-## 🛠️ Tech Stack
-- React.js
-- CSS3
-- JavaScript
-- EmailJS (for contact form)
+![Home page](./screenshots/home.png)
+![Projects section](./screenshots/projects.png)
 
-## 📂 Project Structure
-MyPortfolio/
-├── public/
-├── src/
-│ ├── assets/ # Images and icons
-│ ├── components/ # Reusable components
-│ ├── screens/ # Page sections
-│ ├── styles/ # CSS files
-│ └── App.js
-├── package.json
-└── README.md
+## Run it
 
-## 📸 Portfolio Screenshots
+```bash
+npm install
+npm run dev
+```
 
-### 🏠 Home Page
-![Home Page](./screenshots/home.png)
+Then open http://localhost:5173/.
 
-### 💼 Projects
-![Projects](./screenshots/projects.png)
+## Change the content
+
+All the text lives in `src/data/portfolioData.js`: jobs, projects, skills, education, links and the character's lines.
+
+To add a project:
+
+1. Put its screenshot in `src/assets/projects/`.
+2. Import the screenshot at the top of `portfolioData.js`.
+3. Copy one project block in the `projects` list and change the text. Add `demoUrl` to show a "Live demo" link.
+
+## Folders
+
+```
+public/            resume, favicon, link-preview image
+src/assets/        mascot and project screenshots
+src/components/    one file per section of the page
+src/data/          all the text on the site
+src/styles/        site.css
+```
+
+## Built with
+
+React, Vite, Framer Motion and plain CSS.

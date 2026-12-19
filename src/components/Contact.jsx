@@ -1,53 +1,43 @@
-import { motion } from "framer-motion";
-import "../styles/Contact.css";
-
-const Motion = motion;
+import { useState } from "react";
+import { links } from "../data/portfolioData";
 
 const Contact = () => {
-  return (
-    <section id="contact" className="section-block contact-section">
-      <Motion.div
-        className="contact-card glass-card"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.7 }}
-      >
-        <div className="section-heading contact-heading">
-          <span className="section-kicker">Contact</span>
-          <h2>Let&apos;s build something together.</h2>
-          <p>
-            Available for internships, junior roles, mobile apps, and practical
-            full stack work.
-          </p>
-        </div>
+  const [status, setStatus] = useState("");
 
-        <div className="contact-links">
-          <a href="mailto:kaur190sandeep@gmail.com">
-            <i className="fas fa-envelope"></i>
-            <span>Email</span>
-            <strong>kaur190sandeep@gmail.com</strong>
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(links.email);
+      setStatus("Email copied");
+    } catch {
+      setStatus("Couldn't copy. Select the address above instead.");
+    }
+  };
+
+  return (
+    <section id="contact" className="contact">
+      <div className="wrap">
+        <h2>Let&apos;s talk</h2>
+        <p className="lead">
+          Hiring, or just want to say hello? Email is the best way to reach me.
+        </p>
+        <a className="contact-email" href={`mailto:${links.email}`}>
+          {links.email}
+        </a>
+        <div className="actions">
+          <button type="button" className="btn" onClick={copyEmail}>
+            Copy email
+          </button>
+          <a className="btn" href={links.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
           </a>
-          <a
-            href="https://www.linkedin.com/in/sandeep-kaur-5792b9233/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <i className="fab fa-linkedin"></i>
-            <span>LinkedIn</span>
-            <strong>View profile</strong>
-          </a>
-          <a
-            href="https://github.com/SandeepKaur84"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <i className="fab fa-github"></i>
-            <span>GitHub</span>
-            <strong>SandeepKaur84</strong>
+          <a className="btn" href={links.github} target="_blank" rel="noreferrer">
+            GitHub
           </a>
         </div>
-      </Motion.div>
+        <p className="copy-status" role="status">
+          {status}
+        </p>
+      </div>
     </section>
   );
 };

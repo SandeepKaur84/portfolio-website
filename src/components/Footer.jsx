@@ -1,11 +1,10 @@
-import "../styles/Footer.css";
-
-const Footer = () => {
-  return (
-    <footer className="footer">
-      <p>Sandeep Kaur © 2026 | Full Stack Developer</p>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="footer">
+    <div className="wrap">
+      <p>© 2026 Sandeep Kaur</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+);
 
 export default Footer;

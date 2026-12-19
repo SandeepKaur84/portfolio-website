@@ -1,41 +1,61 @@
-import { motion } from "framer-motion";
-import "../styles/Navbar.css";
+import { useState } from "react";
 
-const links = [
-  { href: "#hero", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
+const navLinks = [
+  { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];
 
 const Navbar = () => {
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "dark",
+  );
+  const [open, setOpen] = useState(false);
+  const next = theme === "dark" ? "light" : "dark";
+
+  const switchTheme = () => {
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Storage can be blocked; the switch still works for this visit.
+    }
+    setTheme(next);
+  };
+
   return (
     <header className="navbar">
-      <div className="navbar-brand">
-        <motion.a
-          className="logo"
-          href="#hero"
-          aria-label="Sandeep Kaur home"
-          whileHover={{ y: -2, scale: 1.03 }}
-          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+      <div className="wrap navbar-row">
+        <a className="brand" href="#top">
+          Sandeep Kaur
+        </a>
+        <nav id="site-nav" className={open ? "nav is-open" : "nav"}>
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className="theme-btn"
+          onClick={switchTheme}
+          aria-label={`Switch to ${next} mode`}
         >
-          SK
-        </motion.a>
-
-        <div className="navbar-meta">
-          <span className="navbar-name">Sandeep Kaur</span>
-          <span className="navbar-status">Open to work</span>
-        </div>
+          <span className="theme-orb" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="menu-btn"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
-
-      <nav className="nav-panel">
-        {links.map((link) => (
-          <a key={link.href} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </nav>
     </header>
   );
 };

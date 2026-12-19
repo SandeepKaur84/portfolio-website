@@ -1,8 +1,0 @@
-.footer {
-  width: min(1180px, calc(100% - 1rem));
-  margin: 0 auto 24px;
-  padding: 22px 0 8px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  text-align: center;
-}
