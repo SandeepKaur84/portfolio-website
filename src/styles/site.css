@@ -35,6 +35,10 @@ html {
   scroll-padding-top: 40px;
 }
 
+#top {
+  scroll-margin-top: 200px;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -962,8 +966,7 @@ h3 {
   display: grid;
 }
 
-.contact-links a,
-.form-status a {
+.contact-links a {
   justify-self: start;
   color: var(--accent);
   font-weight: 600;
@@ -1019,12 +1022,101 @@ h3 {
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.8;
   cursor: wait;
 }
 
-.form-status {
-  min-height: 1.65em;
+.spinner {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border: 3px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pop-up after sending the form */
+.alert-area {
+  position: fixed;
+  top: 96px;
+  right: max(20px, (100vw - 1180px) / 2);
+  z-index: 15;
+  width: min(400px, 100% - 40px);
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--tone);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgb(40 25 15 / 0.25);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  animation: alert-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.alert-sent {
+  --tone: #15803d;
+}
+
+.alert-failed {
+  --tone: #c62828;
+}
+
+.alert-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--tone);
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.alert p {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert strong {
+  display: block;
+}
+
+.alert a {
+  color: var(--accent);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.alert button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px 0 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
 }
 
 .footer {
@@ -1181,6 +1273,7 @@ h3 {
     transition: none;
   }
 
+  .alert,
   .dialog[open],
   .badge svg {
     animation: none;

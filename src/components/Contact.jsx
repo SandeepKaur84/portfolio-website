@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { links } from "../data/portfolioData";
 
 // EmailJS ids are meant to be public; they only allow sending these templates.
@@ -26,6 +26,13 @@ const sendThankYou = async (fields) => {
 
 const Contact = () => {
   const [status, setStatus] = useState("idle");
+
+  // The success alert closes by itself. An error stays until it's closed.
+  useEffect(() => {
+    if (status !== "sent") return;
+    const timer = setTimeout(() => setStatus("idle"), 7000);
+    return () => clearTimeout(timer);
+  }, [status]);
 
   const sendMessage = async (event) => {
     event.preventDefault();
@@ -110,18 +117,35 @@ const Contact = () => {
           </label>
           <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button type="submit" className="btn btn-main" disabled={status === "sending"}>
+            {status === "sending" && <span className="spinner" aria-hidden="true" />}
             {status === "sending" ? "Sending…" : "Send message"}
           </button>
-          <p className="form-status" role="status">
-            {status === "sent" && "Message sent. Thank you, I'll reply by email."}
-            {status === "failed" && (
-              <>
-                Your message wasn&apos;t sent. Please email me at{" "}
-                <a href={`mailto:${links.email}`}>{links.email}</a> instead.
-              </>
-            )}
-          </p>
         </form>
+      </div>
+
+      <div className="alert-area" role="status">
+        {(status === "sent" || status === "failed") && (
+          <div className={`alert alert-${status}`}>
+            <span className="alert-icon" aria-hidden="true">
+              {status === "sent" ? "✓" : "!"}
+            </span>
+            {status === "sent" ? (
+              <p>
+                <strong>Message sent</strong>
+                Thank you! I&apos;ll reply by email.
+              </p>
+            ) : (
+              <p>
+                <strong>Message not sent</strong>
+                Please email me at{" "}
+                <a href={`mailto:${links.email}`}>{links.email}</a> instead.
+              </p>
+            )}
+            <button type="button" aria-label="Close alert" onClick={() => setStatus("idle")}>
+              ×
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
