@@ -9,7 +9,7 @@ const Projects = () => {
   return (
     <section id="projects" className="section wrap">
       <h2>Projects</h2>
-      <div className="cards">
+      <div className="cards project-row">
         {projects.map((project, index) => (
           <Rise key={project.title} className="card project" delay={(index % 3) * 0.07}>
             <div className={project.phone ? "shot shot-phone" : "shot"}>
@@ -25,7 +25,7 @@ const Projects = () => {
             <div className="project-copy">
               <h3>{project.title}</h3>
               <p>{project.summary}</p>
-              <p className="quiet">{project.stack.join(", ")}</p>
+              <p className="quiet project-stack">{project.stack.join(", ")}</p>
               <div className="project-links">
                 <button
                   type="button"
