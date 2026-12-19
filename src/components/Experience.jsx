@@ -4,7 +4,7 @@ import Rise from "./Rise";
 
 const Experience = () => {
   // Phones show one job's details at a time. Bigger screens show them all.
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(null);
 
   return (
     <section id="experience" className="section wrap split">

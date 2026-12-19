@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { techIcons } from "../data/techIcons";
+import CrossIcon from "./CrossIcon";
 
 const ProjectDialog = ({ project, onClose }) => {
   const ref = useRef(null);
@@ -42,60 +44,63 @@ const ProjectDialog = ({ project, onClose }) => {
             <h3 id="dialog-title">{project.title}</h3>
             <p className="quiet">{project.kind}</p>
           </div>
-          <button type="button" className="btn" onClick={onClose}>
-            Close
+          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close project">
+            <CrossIcon />
           </button>
         </header>
 
-        <figure className={project.phone ? "viewer viewer-phone" : "viewer"}>
-          <img src={screen.src} alt={`${project.title}: ${screen.caption}`} />
-          <figcaption aria-live="polite">
-            <button type="button" className="arrow" onClick={() => move(-1)} aria-label="Previous screen">
-              ←
-            </button>
-            <span>
-              {screen.caption} ({current + 1} of {screens.length})
-            </span>
-            <button type="button" className="arrow" onClick={() => move(1)} aria-label="Next screen">
-              →
-            </button>
-          </figcaption>
-        </figure>
-
-        <div className={project.phone ? "thumbs thumbs-phone" : "thumbs"}>
-          {screens.map((item, index) => (
-            <button
-              key={item.caption}
-              type="button"
-              aria-label={`Show screen: ${item.caption}`}
-              aria-current={index === current}
-              onClick={() => setCurrent(index)}
-            >
-              <img src={item.src} alt="" />
-            </button>
-          ))}
-        </div>
-
-        <div className="dialog-info">
+        <div className="dialog-main">
           <div>
+            <figure className={project.phone ? "viewer viewer-phone" : "viewer"}>
+              <img src={screen.src} alt={`${project.title}: ${screen.caption}`} />
+              <figcaption aria-live="polite">
+                <button type="button" className="arrow" onClick={() => move(-1)} aria-label="Previous screen">
+                  ←
+                </button>
+                <span>
+                  {screen.caption} ({current + 1} of {screens.length})
+                </span>
+                <button type="button" className="arrow" onClick={() => move(1)} aria-label="Next screen">
+                  →
+                </button>
+              </figcaption>
+            </figure>
+
+            <div className={project.phone ? "thumbs thumbs-phone" : "thumbs"}>
+              {screens.map((item, index) => (
+                <button
+                  key={item.caption}
+                  type="button"
+                  aria-label={`Show screen: ${item.caption}`}
+                  aria-current={index === current}
+                  onClick={() => setCurrent(index)}
+                >
+                  <img src={item.src} alt="" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="dialog-info">
             <h4>What it does</h4>
             <ul className="features">
               {project.features.map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
-          </div>
-          <div>
             <h4>Built with</h4>
             <p>{project.stack.join(", ")}</p>
             <div className="actions">
               {project.demoUrl && (
                 <a className="btn btn-main" href={project.demoUrl} target="_blank" rel="noreferrer">
-                  Open live demo
+                  Live demo
                 </a>
               )}
               <a className="btn" href={project.githubUrl} target="_blank" rel="noreferrer">
-                View code on GitHub
+                <svg className="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={techIcons.GitHub.path} />
+                </svg>
+                GitHub
               </a>
             </div>
           </div>

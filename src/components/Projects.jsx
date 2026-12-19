@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { projects } from "../data/portfolioData";
+import { techIcons } from "../data/techIcons";
 import ProjectDialog from "./ProjectDialog";
 import Rise from "./Rise";
 
@@ -23,7 +24,21 @@ const Projects = () => {
               ))}
             </div>
             <div className="project-copy">
-              <h3>{project.title}</h3>
+              <div className="project-head">
+                <h3>{project.title}</h3>
+                <a
+                  className="github-link"
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.title} code on GitHub`}
+                  title="View code on GitHub"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={techIcons.GitHub.path} />
+                  </svg>
+                </a>
+              </div>
               <p>{project.summary}</p>
               <p className="quiet project-stack">{project.stack.join(", ")}</p>
               <div className="project-links">

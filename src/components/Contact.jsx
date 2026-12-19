@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { links } from "../data/portfolioData";
+import CrossIcon from "./CrossIcon";
 
 // EmailJS ids are meant to be public; they only allow sending these templates.
 const emailjs = {
@@ -65,19 +66,21 @@ const Contact = () => {
           </p>
           <ul className="contact-links">
             <li>
-              <span className="quiet">Email</span>
-              <a href={`mailto:${links.email}`}>{links.email}</a>
-            </li>
-            <li>
-              <span className="quiet">LinkedIn</span>
-              <a href={links.linkedin} target="_blank" rel="noreferrer">
-                Sandeep Kaur
+              <a href={`mailto:${links.email}`}>
+                <span className="contact-label">Email</span>
+                <span className="contact-value">{links.email}</span>
               </a>
             </li>
             <li>
-              <span className="quiet">GitHub</span>
+              <a href={links.linkedin} target="_blank" rel="noreferrer">
+                <span className="contact-label">LinkedIn</span>
+                <span className="contact-value">Sandeep Kaur</span>
+              </a>
+            </li>
+            <li>
               <a href={links.github} target="_blank" rel="noreferrer">
-                SandeepKaur84
+                <span className="contact-label">GitHub</span>
+                <span className="contact-value">SandeepKaur84</span>
               </a>
             </li>
           </ul>
@@ -142,7 +145,7 @@ const Contact = () => {
               </p>
             )}
             <button type="button" aria-label="Close alert" onClick={() => setStatus("idle")}>
-              ×
+              <CrossIcon />
             </button>
           </div>
         )}

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import CrossIcon from "./CrossIcon";
 
 const navLinks = [
   { href: "#experience", label: "Experience" },
@@ -13,6 +14,26 @@ const Navbar = () => {
     () => document.documentElement.dataset.theme || "light",
   );
   const [open, setOpen] = useState(false);
+  const header = useRef(null);
+
+  // The phone menu closes when you scroll, tap outside it or press Escape.
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onPointerDown = (event) => {
+      if (!header.current.contains(event.target)) close();
+    };
+    const onKeyDown = (event) => event.key === "Escape" && close();
+    window.addEventListener("scroll", close, { passive: true });
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("scroll", close);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   const next = theme === "dark" ? "light" : "dark";
 
   const switchTheme = () => {
@@ -26,7 +47,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className="navbar">
+    <header className="navbar" ref={header}>
       <div className="navbar-row">
         <a className="brand" href="#top">
           Sandeep Kaur
@@ -57,9 +78,16 @@ const Navbar = () => {
           className="menu-btn"
           aria-expanded={open}
           aria-controls="site-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? (
+            <CrossIcon />
+          ) : (
+            <svg className="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          )}
         </button>
       </div>
     </header>
