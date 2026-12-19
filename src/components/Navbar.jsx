@@ -10,7 +10,7 @@ const navLinks = [
 
 const Navbar = () => {
   const [theme, setTheme] = useState(
-    () => document.documentElement.dataset.theme || "dark",
+    () => document.documentElement.dataset.theme || "light",
   );
   const [open, setOpen] = useState(false);
   const next = theme === "dark" ? "light" : "dark";
@@ -27,7 +27,7 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
-      <div className="wrap navbar-row">
+      <div className="navbar-row">
         <a className="brand" href="#top">
           Sandeep Kaur
         </a>
@@ -44,7 +44,13 @@ const Navbar = () => {
           onClick={switchTheme}
           aria-label={`Switch to ${next} mode`}
         >
-          <span className="theme-orb" aria-hidden="true" />
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            {theme === "dark" ? (
+              <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19" />
+            ) : (
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+            )}
+          </svg>
         </button>
         <button
           type="button"
