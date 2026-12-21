@@ -27,18 +27,6 @@ npm run dev
 
 Then open http://localhost:5173/.
 
-## Change the content
-
-All the text lives in `src/data/portfolioData.js`: jobs, projects, skills, education and links.
-
-To add a project:
-
-1. Put its screenshots in `src/assets/projects/`.
-2. Import them at the top of `portfolioData.js`.
-3. Copy one project block in the `projects` list and change the text. Add `demoUrl` to show a "Live demo" link.
-4. List its tools in `stack`. Each one shows as a tag; it gets a logo when its name is in `src/data/techIcons.js`.
-5. Add it to the Projects table above.
-
 ## Contact form
 
 Messages are sent with [EmailJS](https://www.emailjs.com/). The service and template ids are in `src/components/Contact.jsx`.
