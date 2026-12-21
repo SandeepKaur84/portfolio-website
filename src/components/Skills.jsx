@@ -1,18 +1,12 @@
 import { useState } from "react";
 import { alsoKnow, skills } from "../data/portfolioData";
-import { techIcons } from "../data/techIcons";
+import { logoColor, techIcons } from "../data/techIcons";
 import Rise from "./Rise";
 
 // How many skills a phone shows before "Show all" is tapped.
 const phoneLimit = 9;
 
 const groups = ["All", ...new Set(skills.map((skill) => skill.group))];
-
-// Near-black logos would disappear in dark mode, so they use the text colour.
-const logoColor = (hex) => {
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return r + g + b < 120 ? "currentColor" : `#${hex}`;
-};
 
 const Skills = () => {
   const [active, setActive] = useState("All");

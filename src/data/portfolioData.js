@@ -1,15 +1,26 @@
+import recruitDashboard from "../assets/projects/recruitflow-admin-dashboard.webp";
+import recruitCandidates from "../assets/projects/recruitflow-candidates.webp";
+import recruitApplications from "../assets/projects/recruitflow-applications.webp";
+import recruitCandidateHome from "../assets/projects/recruitflow-candidate-dashboard.webp";
+import recruitLogin from "../assets/projects/recruitflow-login.webp";
 import mediaidHome from "../assets/projects/mediaid-home.webp";
+import mediaidSymptoms from "../assets/projects/mediaid-symptom-checker.webp";
+import mediaidEmergency from "../assets/projects/mediaid-emergency.webp";
+import mediaidAppointments from "../assets/projects/mediaid-my-appointments.webp";
+import mediaidDoctorDash from "../assets/projects/mediaid-doctor-dashboard.webp";
 import mediaidDoctors from "../assets/projects/mediaid-doctors.webp";
-import mediaidBooking from "../assets/projects/mediaid-booking.webp";
-import mediaidLogin from "../assets/projects/mediaid-login.webp";
+import mediaidDetails from "../assets/projects/mediaid-doctor-details.webp";
+import mediaidAdmin from "../assets/projects/mediaid-admin-dashboard.webp";
 import coffeeHome from "../assets/projects/coffeespot-home.webp";
 import coffeeDetails from "../assets/projects/coffeespot-details.webp";
 import coffeeWelcome from "../assets/projects/coffeespot-welcome.webp";
-import feedbackForm from "../assets/projects/feedback-form.webp";
-import feedbackStudent from "../assets/projects/feedback-student.webp";
-import feedbackReports from "../assets/projects/feedback-reports.webp";
-import feedbackAdmin from "../assets/projects/feedback-admin.webp";
-import feedbackRanking from "../assets/projects/feedback-ranking.webp";
+import feedbackReports from "../assets/projects/edufeedback-admin-reports.webp";
+import feedbackLogin from "../assets/projects/edufeedback-login.webp";
+import feedbackStudent from "../assets/projects/edufeedback-student-dashboard.webp";
+import feedbackForm from "../assets/projects/edufeedback-student-feedback.webp";
+import feedbackAdmin from "../assets/projects/edufeedback-admin-dashboard.webp";
+import feedbackManage from "../assets/projects/edufeedback-admin-manage-form.webp";
+import feedbackRanking from "../assets/projects/edufeedback-admin-ranking.webp";
 
 export const links = {
   email: "kaur190sandeep@gmail.com",
@@ -55,24 +66,53 @@ export const experience = [
 // Optional: demoUrl adds an "Open live demo" button. phone: true is for tall app screens.
 export const projects = [
   {
+    title: "RecruitFlow",
+    kind: "Full stack web app",
+    summary:
+      "One place for hiring. Recruiters find candidates and send offers, candidates apply and reply, and admins oversee it all.",
+    features: [
+      "Three roles with their own dashboards: admin, recruiter and candidate",
+      "Recruiters search candidates by skill and send job offers",
+      "Candidates build a skills profile, apply to companies and accept or decline offers",
+      "Admins manage users, recruiters and companies and review every application",
+      "Hiring history and insights, such as how many requests became hires",
+    ],
+    stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "JWT", "Render"],
+    screens: [
+      { src: recruitDashboard, caption: "Admin dashboard" },
+      { src: recruitCandidates, caption: "Searching candidates by skill" },
+      { src: recruitApplications, caption: "Reviewing applications" },
+      { src: recruitCandidateHome, caption: "Candidate dashboard" },
+      { src: recruitLogin, caption: "Login" },
+    ],
+    demoUrl: "https://recruitflow-app.onrender.com",
+    githubUrl: "https://github.com/SandeepKaur84/recruitFlow",
+  },
+  {
     title: "MediAid",
     kind: "Full stack web app",
     summary:
-      "Patients find a doctor and book a slot. Doctors and admins get their own panel to manage the bookings.",
+      "Patients describe their symptoms, get matched to the right specialist, book a free slot and follow their place in the queue live.",
     features: [
-      "Patient sign-up and login with JWT, and passwords hashed with bcrypt",
-      "Browse doctors and filter them by speciality",
-      "Book a date and time slot and describe your symptoms",
-      "See your appointments and cancel them",
-      "A separate panel for doctors and admins, where doctors approve or cancel bookings",
+      "Symptom checker that ranks specialities by match and flags emergencies",
+      "Live slots: booked times are greyed out, so double booking is impossible",
+      "Queue tokens with patients ahead and an estimated wait, refreshed every 30 seconds",
+      "Verified ratings: only patients who had the visit can review a doctor",
+      "Separate staff panel where doctors run their queue and admins manage doctors",
+      "Role-based access with JWT, and passwords hashed with bcrypt",
     ],
-    stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS"],
+    stack: ["React", "React Router", "Vite", "Tailwind CSS", "Axios", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Nodemailer", "Render"],
     screens: [
       { src: mediaidHome, caption: "Home page" },
-      { src: mediaidDoctors, caption: "All doctors, with a speciality filter" },
-      { src: mediaidBooking, caption: "Choosing a date and time slot" },
-      { src: mediaidLogin, caption: "Patient login" },
+      { src: mediaidSymptoms, caption: "Symptom checker matching a specialist" },
+      { src: mediaidEmergency, caption: "Emergency warning" },
+      { src: mediaidAppointments, caption: "Queue token and live wait time" },
+      { src: mediaidDoctorDash, caption: "Doctor dashboard with today's queue" },
+      { src: mediaidDoctors, caption: "Find doctors: search, filter and sort" },
+      { src: mediaidDetails, caption: "Doctor profile with live slots" },
+      { src: mediaidAdmin, caption: "Admin panel" },
     ],
+    demoUrl: "https://mediaid-0mb1.onrender.com",
     githubUrl: "https://github.com/SandeepKaur84/MediAid",
   },
   {
@@ -98,25 +138,27 @@ export const projects = [
   },
   {
     title: "EduFeedback",
-    kind: "Front-end web app",
+    kind: "Full stack web app",
     summary:
-      "Students answer one question at a time. Admins edit the questions and read the reports.",
+      "Students sign up and submit feedback. Admins edit the form, open or close the portal and read the reports.",
     features: [
-      "Separate student and admin views, plus a form for alumni",
-      "One question at a time, with progress tracking",
-      "Admins can add, edit or remove questions and open or close the portal",
-      "Reports with charts, filtered by category and course",
-      "Answers are saved in the browser, so no server is needed",
+      "Student accounts with JWT login, profile and password settings",
+      "Category and alumni feedback, with an option to stay anonymous",
+      "Students see their own submissions and charts",
+      "Admins add, edit or remove questions and open or close the portal",
+      "Reports and rankings with charts, filtered by category and course",
     ],
-    stack: ["React", "Tailwind CSS", "Recharts", "Vite"],
+    stack: ["React", "React Router", "Vite", "Tailwind CSS", "Recharts", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Render"],
     screens: [
-      { src: feedbackReports, caption: "Admin reports (sample data)" },
-      { src: feedbackForm, caption: "Student feedback form" },
+      { src: feedbackReports, caption: "Admin reports" },
+      { src: feedbackLogin, caption: "Login" },
       { src: feedbackStudent, caption: "Student dashboard" },
-      { src: feedbackAdmin, caption: "Admin question editor" },
-      { src: feedbackRanking, caption: "Ranking page (sample data)" },
+      { src: feedbackForm, caption: "Student feedback form" },
+      { src: feedbackAdmin, caption: "Admin dashboard" },
+      { src: feedbackManage, caption: "Admin form editor" },
+      { src: feedbackRanking, caption: "Ranking page" },
     ],
-    demoUrl: "/demos/edufeedback/index.html",
+    demoUrl: "https://edufeedback-17xe.onrender.com",
     githubUrl: "https://github.com/SandeepKaur84/Student-Feedback-System",
   },
 ];

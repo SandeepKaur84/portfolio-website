@@ -34,7 +34,6 @@ Messages are sent with [EmailJS](https://www.emailjs.com/). The service and temp
 
 ```
 public/            resume, favicon, link-preview image
-public/demos/      built copy of EduFeedback, for its live demo
 src/assets/        avatar and project screenshots
 src/components/    one file per section of the page
 src/data/          all the text on the site

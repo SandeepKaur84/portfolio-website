@@ -3,6 +3,7 @@ import { projects } from "../data/portfolioData";
 import { techIcons } from "../data/techIcons";
 import ProjectDialog from "./ProjectDialog";
 import Rise from "./Rise";
+import TechTags from "./TechTags";
 
 const Projects = () => {
   const [open, setOpen] = useState(null);
@@ -40,7 +41,7 @@ const Projects = () => {
                 </a>
               </div>
               <p>{project.summary}</p>
-              <p className="quiet project-stack">{project.stack.join(", ")}</p>
+              <TechTags stack={project.stack} label={`${project.title} tech stack`} />
               <div className="project-links">
                 <button
                   type="button"

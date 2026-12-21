@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { techIcons } from "../data/techIcons";
 import CrossIcon from "./CrossIcon";
+import TechTags from "./TechTags";
 
 const ProjectDialog = ({ project, onClose }) => {
   const ref = useRef(null);
@@ -88,8 +89,8 @@ const ProjectDialog = ({ project, onClose }) => {
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
-            <h4>Built with</h4>
-            <p>{project.stack.join(", ")}</p>
+            <h4>Tech stack</h4>
+            <TechTags stack={project.stack} />
             <div className="actions">
               {project.demoUrl && (
                 <a className="btn btn-main" href={project.demoUrl} target="_blank" rel="noreferrer">
