@@ -41,7 +41,7 @@ const Projects = () => {
                 </a>
               </div>
               <p>{project.summary}</p>
-              <TechTags stack={project.stack} label={`${project.title} tech stack`} />
+              <TechTags stack={project.stack} label={`${project.title} tech stack`} logosOnly />
               <div className="project-links">
                 <button
                   type="button"
